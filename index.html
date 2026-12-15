@@ -67,7 +67,7 @@
             <p id="loading-error-detail" class="text-sm text-slate-600 mb-3 leading-relaxed"></p>
             <div class="bg-amber-50 p-3 rounded-xl text-xs text-amber-800 space-y-1">
                 <div>1. 請確認 Firebase 後台的 <strong>Authentication > Sign-in method > 匿名 (Anonymous)</strong> 已開啟。</div>
-                <div>2. 請確認 Firebase 後台的 <strong>Firestore Database</strong> 已建立（測試模式）。</div>
+                <div>2. 請確認 Firebase 後台的 <strong>Firestore Database</strong> 已建立並允許讀寫。</div>
             </div>
         </div>
     </div>
@@ -190,52 +190,52 @@
                     </div>
 
                     <!-- 分數區間分佈條 -->
-                    <div class="space-y-3">
-                        <div class="text-xs font-bold text-slate-400 uppercase tracking-wider">分數分佈統計</div>
+                    <div class="space-y-4">
+                        <div class="text-sm font-bold text-slate-500 uppercase tracking-wider">分數分佈統計</div>
                         
                         <div>
-                            <div class="flex justify-between text-xs font-bold mb-1">
+                            <div class="flex justify-between text-base font-bold mb-1.5">
                                 <span class="text-emerald-600">加分更愛了 (> 10分)</span>
                                 <span id="stat-high">0 人</span>
                             </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2.5">
-                                <div id="bar-high" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            <div class="w-full bg-slate-100 rounded-full h-3.5">
+                                <div id="bar-high" class="bg-emerald-500 h-3.5 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
 
                         <div>
-                            <div class="flex justify-between text-xs font-bold mb-1">
+                            <div class="flex justify-between text-base font-bold mb-1.5">
                                 <span class="text-blue-600">可以接受 (7 ~ 10分)</span>
                                 <span id="stat-mid">0 人</span>
                             </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2.5">
-                                <div id="bar-mid" class="bg-blue-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            <div class="w-full bg-slate-100 rounded-full h-3.5">
+                                <div id="bar-mid" class="bg-blue-500 h-3.5 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
 
                         <div>
-                            <div class="flex justify-between text-xs font-bold mb-1">
+                            <div class="flex justify-between text-base font-bold mb-1.5">
                                 <span class="text-amber-600">有點扣分 (4 ~ 6分)</span>
                                 <span id="stat-low">0 人</span>
                             </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2.5">
-                                <div id="bar-low" class="bg-amber-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            <div class="w-full bg-slate-100 rounded-full h-3.5">
+                                <div id="bar-low" class="bg-amber-500 h-3.5 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
 
                         <div>
-                            <div class="flex justify-between text-xs font-bold mb-1">
+                            <div class="flex justify-between text-base font-bold mb-1.5">
                                 <span class="text-rose-600">直接出局 (0 ~ 3分)</span>
                                 <span id="stat-out">0 人</span>
                             </div>
-                            <div class="w-full bg-slate-100 rounded-full h-2.5">
-                                <div id="bar-out" class="bg-rose-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                            <div class="w-full bg-slate-100 rounded-full h-3.5">
+                                <div id="bar-out" class="bg-rose-500 h-3.5 rounded-full transition-all duration-500" style="width: 0%"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="mt-6 bg-rose-50 rounded-xl p-4 text-xs text-rose-800 leading-relaxed border border-rose-100">
+                <div class="mt-6 bg-rose-50 rounded-xl p-4 text-sm text-rose-800 leading-relaxed border border-rose-100">
                     <strong><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> 課堂引導小提示：</strong>
                     當分數出現兩極化時，可以邀請給「高分」與給「低分」的同學分享背後在意的價值觀是什麼！
                 </div>
@@ -248,84 +248,98 @@
         
         <div class="bg-white rounded-2xl p-4 shadow-sm border border-rose-100 mb-4 flex items-center justify-between">
             <div>
-                <span class="text-xs font-bold text-rose-500">家政課互動連線</span>
-                <h1 class="text-lg font-black text-slate-800">他是個滿分男/女，但...</h1>
+                <span class="text-sm font-bold text-rose-500">家政課互動連線</span>
+                <h1 class="text-xl font-black text-slate-800">他是個滿分男/女，但...</h1>
             </div>
             <div class="text-right">
-                <span class="text-xs text-slate-400 block">教室代碼</span>
-                <span id="student-room-display" class="font-black text-rose-600">----</span>
+                <span class="text-sm text-slate-400 block">教室代碼</span>
+                <span id="student-room-display" class="text-xl font-black text-rose-600">----</span>
             </div>
         </div>
 
+        <!-- 手動輸入代碼框 (若網址未帶代碼時顯示) -->
         <div id="student-join-box" class="hidden bg-white rounded-3xl p-6 shadow-md border border-rose-100 my-auto">
-            <h2 class="text-xl font-bold text-center mb-2">加入課堂互動</h2>
-            <p class="text-sm text-slate-500 text-center mb-6">請輸入老師螢幕上的 4 位數課堂代碼</p>
-            <input type="text" id="join-code-input" maxlength="4" placeholder="例如: 1234" class="w-full text-center text-3xl font-black tracking-widest border-2 border-slate-200 focus:border-rose-500 rounded-2xl py-3 mb-4 uppercase outline-none">
-            <button onclick="joinRoomByCode()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3.5 rounded-2xl shadow-md transition">
+            <h2 class="text-2xl font-bold text-center mb-2">加入課堂互動</h2>
+            <p class="text-base text-slate-500 text-center mb-6">請輸入老師螢幕上的 4 位數課堂代碼</p>
+            <input type="text" id="join-code-input" maxlength="4" placeholder="例如: 1234" class="w-full text-center text-3xl font-black tracking-widest border-2 border-slate-200 focus:border-rose-500 rounded-2xl py-3.5 mb-4 uppercase outline-none">
+            <button onclick="joinRoomByCode()" class="w-full bg-rose-500 hover:bg-rose-600 text-white text-lg font-bold py-4 rounded-2xl shadow-md transition">
                 進入教室
             </button>
         </div>
 
-        <div id="student-main-box" class="flex-1 flex flex-col gap-4">
+        <!-- 學生已連線互動主區 -->
+        <div id="student-active-box" class="hidden flex-1 flex flex-col gap-4">
+            
+            <!-- 切換分頁：投稿特質 vs 即時評分 -->
             <div class="grid grid-cols-2 bg-white p-1.5 rounded-2xl shadow-sm border border-rose-100">
-                <button id="tab-submit-btn" onclick="switchStudentTab('submit')" class="py-2.5 rounded-xl font-bold text-sm transition bg-rose-500 text-white shadow">
+                <button id="tab-submit-btn" onclick="switchStudentTab('submit')" class="py-3 rounded-xl font-bold text-base transition bg-rose-500 text-white shadow">
                     <i class="fa-solid fa-pen-to-square mr-1"></i> 1. 寫下特質籤
                 </button>
-                <button id="tab-vote-btn" onclick="switchStudentTab('vote')" class="py-2.5 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50">
+                <button id="tab-vote-btn" onclick="switchStudentTab('vote')" class="py-3 rounded-xl font-bold text-base transition text-slate-600 hover:bg-slate-50">
                     <i class="fa-solid fa-star-half-stroke mr-1"></i> 2. 幫他打分數
                 </button>
             </div>
 
             <!-- 分頁 1：投稿特質籤 -->
             <div id="student-tab-submit" class="bg-white rounded-3xl p-6 shadow-md border border-rose-100 flex-1 flex flex-col">
-                <h2 class="text-lg font-bold text-slate-800 mb-1">寫下一個具體行為或特質</h2>
-                <p class="text-xs text-slate-500 mb-4">可以是扣分地雷，也可以是超級加分項！</p>
-
-                <label class="text-xs font-bold text-slate-600 mb-1.5 block">選擇類別：</label>
-                <div class="grid grid-cols-2 gap-2 mb-4" id="category-selector">
-                    <button type="button" onclick="selectCategory('生活習慣')" class="cat-btn active border-2 border-rose-500 bg-rose-50 text-rose-700 py-2 rounded-xl text-sm font-bold">🏠 生活習慣</button>
-                    <button type="button" onclick="selectCategory('外貌條件')" class="cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2 rounded-xl text-sm font-bold">✨ 外貌條件</button>
-                    <button type="button" onclick="selectCategory('人際關係')" class="cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2 rounded-xl text-sm font-bold">🤝 人際關係</button>
-                    <button type="button" onclick="selectCategory('經濟觀念')" class="cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2 rounded-xl text-sm font-bold">💰 經濟觀念</button>
+                <label class="text-sm font-bold text-slate-700 mb-2 block">選擇老師分配給你們這排的類別：</label>
+                <div class="grid grid-cols-2 gap-2.5 mb-4" id="category-selector">
+                    <button type="button" onclick="selectCategory('金錢觀念')" class="cat-btn active border-2 border-rose-500 bg-rose-50 text-rose-700 py-2.5 px-2 rounded-xl text-base font-bold transition">💰 金錢觀念</button>
+                    <button type="button" onclick="selectCategory('衛生習慣')" class="cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2.5 px-2 rounded-xl text-base font-bold transition">🧼 衛生習慣</button>
+                    <button type="button" onclick="selectCategory('生活習慣')" class="cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2.5 px-2 rounded-xl text-base font-bold transition">🏠 生活習慣</button>
+                    <button type="button" onclick="selectCategory('人際關係')" class="cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2.5 px-2 rounded-xl text-base font-bold transition">🤝 人際關係</button>
+                    <button type="button" onclick="selectCategory('愛情觀')" class="cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2.5 px-2 rounded-xl text-base font-bold transition">💘 愛情觀</button>
+                    <button type="button" onclick="selectCategory('嗜好迷信')" class="cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2.5 px-2 rounded-xl text-base font-bold transition">✨ 嗜好迷信</button>
                 </div>
 
-                <label class="text-xs font-bold text-slate-600 mb-1.5 block">接續這句話：「他是個滿分男/女，但...」</label>
-                <textarea id="trait-input" rows="3" maxlength="60" placeholder="例如：吃麵一定要發出很大的吸吮聲、每天都會幫你吹頭髮、出門永遠只帶一百塊..." class="w-full border-2 border-slate-200 focus:border-rose-500 rounded-2xl p-3 text-base outline-none resize-none mb-2"></textarea>
-                <div class="text-right text-xs text-slate-400 mb-4"><span id="char-count">0</span>/60 字</div>
+                <!-- 動態靈感提示區 (依所選類別切換) -->
+                <div id="category-examples-box" class="bg-amber-50/90 border border-amber-200 rounded-2xl p-4 mb-4 transition-all">
+                    <div class="text-sm font-bold text-amber-800 mb-1.5 flex items-center gap-1.5">
+                        <i class="fa-solid fa-lightbulb text-amber-500"></i>
+                        <span id="example-title">【金錢觀念】思考方向提示：</span>
+                    </div>
+                    <p id="example-desc" class="text-sm text-amber-900/90 leading-relaxed">
+                        可以寫約會中的花費地雷（如：斤斤計較的 AA 制、認為某一方一定要請客），或是個人的用錢與理財態度（如：過度節儉、花錢大方不手軟、愛買精品等），請在下方具體描述一個行為或情境。
+                    </p>
+                </div>
 
-                <button id="submit-trait-btn" onclick="submitTraitCard()" class="mt-auto w-full bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-bold py-4 rounded-2xl shadow-lg transition transform active:scale-95">
+                <label class="text-sm font-bold text-slate-700 mb-2 block">接續這句話：「他是個滿分男/女，但...」</label>
+                <textarea id="trait-input" rows="3" maxlength="60" placeholder="參考上面的靈感，寫下一個具體行為（可扣分也可加分）..." class="w-full border-2 border-slate-200 focus:border-rose-500 rounded-2xl p-3.5 text-lg outline-none resize-none mb-2"></textarea>
+                <div class="text-right text-sm text-slate-400 mb-4"><span id="char-count">0</span>/60 字</div>
+
+                <button id="submit-trait-btn" onclick="submitTraitCard()" class="mt-auto w-full bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white text-lg font-bold py-4 rounded-2xl shadow-lg transition transform active:scale-95">
                     <i class="fa-solid fa-paper-plane mr-1"></i> 投入老師的籤筒
                 </button>
 
                 <div id="submitted-history" class="mt-4 pt-3 border-t border-slate-100 hidden">
-                    <div class="text-xs font-bold text-emerald-600 mb-1"><i class="fa-solid fa-check-circle"></i> 你已成功投入的籤：</div>
-                    <ul id="my-cards-list" class="text-xs text-slate-500 space-y-1"></ul>
+                    <div class="text-sm font-bold text-emerald-600 mb-1.5"><i class="fa-solid fa-check-circle"></i> 你已成功投入的籤：</div>
+                    <ul id="my-cards-list" class="text-sm text-slate-600 space-y-1.5"></ul>
                 </div>
             </div>
 
             <!-- 分頁 2：即時評分 -->
             <div id="student-tab-vote" class="hidden bg-white rounded-3xl p-6 shadow-md border border-rose-100 flex-1 flex flex-col justify-between">
                 <div>
-                    <div class="text-xs font-bold text-rose-500 mb-1">目前老師抽出的題目：</div>
+                    <div class="text-sm font-bold text-rose-500 mb-1.5">目前老師抽出的題目：</div>
                     <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 mb-6">
-                        <div class="text-xs text-slate-500 mb-1">他是個滿分男/女，但...</div>
-                        <div id="student-current-prompt" class="text-lg font-black text-slate-800">
+                        <div class="text-sm text-slate-500 mb-1">他是個滿分男/女，但...</div>
+                        <div id="student-current-prompt" class="text-xl font-black text-slate-800 leading-snug">
                             等待老師抽籤中...
                         </div>
                     </div>
 
                     <div id="voting-controls" class="opacity-50 pointer-events-none transition-opacity">
                         <div class="text-center mb-2">
-                            <span class="text-xs font-bold text-slate-500">原本 10 分，現在變幾分？</span>
-                            <div class="text-5xl font-black text-rose-600 my-2">
-                                <span id="student-score-val">10</span> <span class="text-lg text-slate-400">分</span>
+                            <span class="text-sm font-bold text-slate-600">原本 10 分，現在變幾分？</span>
+                            <div class="text-6xl font-black text-rose-600 my-2">
+                                <span id="student-score-val">10</span> <span class="text-xl text-slate-400">分</span>
                             </div>
-                            <span id="student-score-desc" class="inline-block text-xs font-bold px-3 py-1 rounded-full bg-slate-100 text-slate-600">維持滿分</span>
+                            <span id="student-score-desc" class="inline-block text-sm font-bold px-3.5 py-1.5 rounded-full bg-slate-100 text-slate-600">維持滿分</span>
                         </div>
 
                         <div class="my-6 px-2">
                             <input type="range" id="score-slider" min="0" max="12" step="1" value="10" oninput="updateSliderUI(this.value)" class="w-full">
-                            <div class="flex justify-between text-xs font-bold text-slate-400 mt-2">
+                            <div class="flex justify-between text-sm font-bold text-slate-500 mt-2">
                                 <span>0分(出局)</span>
                                 <span>5分</span>
                                 <span>10分(滿分)</span>
@@ -335,7 +349,7 @@
                     </div>
                 </div>
 
-                <button id="submit-vote-btn" onclick="submitStudentVote()" disabled class="w-full bg-slate-300 text-white font-bold py-4 rounded-2xl shadow-md transition">
+                <button id="submit-vote-btn" onclick="submitStudentVote()" disabled class="w-full bg-slate-300 text-white text-lg font-bold py-4 rounded-2xl shadow-md transition">
                     送出我的評分
                 </button>
             </div>
@@ -375,11 +389,20 @@
 
             <div id="sim-tab-submit" class="bg-white rounded-2xl p-4 shadow-sm border border-rose-100 flex-1 flex flex-col">
                 <label class="text-xs font-bold text-slate-600 mb-1.5 block">選擇類別：</label>
-                <div class="grid grid-cols-2 gap-1.5 mb-3">
-                    <button type="button" onclick="selectSimCategory('生活習慣')" class="sim-cat-btn border-2 border-rose-500 bg-rose-50 text-rose-700 py-1.5 rounded-lg text-xs font-bold">🏠 生活習慣</button>
-                    <button type="button" onclick="selectSimCategory('外貌條件')" class="sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-xs font-bold">✨ 外貌條件</button>
-                    <button type="button" onclick="selectSimCategory('人際關係')" class="sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-xs font-bold">🤝 人際關係</button>
-                    <button type="button" onclick="selectSimCategory('經濟觀念')" class="sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-xs font-bold">💰 經濟觀念</button>
+                <div class="grid grid-cols-3 gap-1.5 mb-2.5">
+                    <button type="button" onclick="selectSimCategory('金錢觀念')" class="sim-cat-btn border-2 border-rose-500 bg-rose-50 text-rose-700 py-1.5 rounded-lg text-[11px] font-bold">💰 金錢觀念</button>
+                    <button type="button" onclick="selectSimCategory('衛生習慣')" class="sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-[11px] font-bold">🧼 衛生習慣</button>
+                    <button type="button" onclick="selectSimCategory('生活習慣')" class="sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-[11px] font-bold">🏠 生活習慣</button>
+                    <button type="button" onclick="selectSimCategory('人際關係')" class="sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-[11px] font-bold">🤝 人際關係</button>
+                    <button type="button" onclick="selectSimCategory('愛情觀')" class="sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-[11px] font-bold">💘 愛情觀</button>
+                    <button type="button" onclick="selectSimCategory('嗜好迷信')" class="sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-[11px] font-bold">✨ 嗜好迷信</button>
+                </div>
+
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5 mb-3">
+                    <div id="sim-example-title" class="text-[11px] font-bold text-amber-800 mb-1">💡【金錢觀念】思考方向提示：</div>
+                    <p id="sim-example-desc" class="text-[11px] text-amber-900/90 leading-relaxed">
+                        可以寫約會中的花費地雷（如：斤斤計較的 AA 制、認為某一方一定要請客），或是個人的用錢與理財態度（如：過度節儉、花錢大方不手軟、愛買精品等），請在下方具體描述一個行為或情境。
+                    </p>
                 </div>
 
                 <label class="text-xs font-bold text-slate-600 mb-1 block">他是個滿分男/女，但...</label>
@@ -457,7 +480,7 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, doc, setDoc, addDoc, updateDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // 1. 已為您填入專屬的 Firebase 專案金鑰
+        // 1. Firebase 專案設定
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'ideal-partner-class';
         const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {
             apiKey: "AIzaSyCvs3EU78j9A9lnNeZ9qnxkHjoYwHXwz5w",
@@ -472,11 +495,22 @@
         let app, auth, db;
         let currentUser = null;
         let roomCode = '';
-        let selectedCategory = '生活習慣';
+        let selectedCategory = '金錢觀念';
         let currentRoundId = null;
         let allCards = [];
         let currentVotes = [];
 
+        // 6 大類別對應的思考方向引導文句
+        const CATEGORY_GUIDES = {
+            '金錢觀念': '可以寫約會中的花費地雷（如：斤斤計較的 AA 制、認為某一方一定要請客），或是個人的用錢與理財態度（如：過度節儉、花錢大方不手軟、愛買精品等），請在下方具體描述一個行為或情境。',
+            '衛生習慣': '可以寫外在給人的儀容印象（如：出門前要花 1 小時準備穿搭妝容、身上總是香噴噴），或是私底下的清潔細節（如：不愛洗手、房間雜亂、有嚴重潔癖等），請在下方具體描述一個行為或情境。',
+            '生活習慣': '可以寫日常作息、交通與時間觀念（如：約會愛遲到、熬夜睡過頭、開車騎車有路怒症），或是飲食與家務能力（如：吃飯聲音很大、挑食、超會煮飯做家事等），請在下方具體描述一個行為或情境。',
+            '人際關係': '可以寫與異性或前任的相處邊界（如：愛跟異性單獨聊天、和前任保持聯絡），或是對待親友與路人的態度（如：對店員沒禮貌、超會照顧你的家人朋友等），請在下方具體描述一個行為或情境。',
+            '愛情觀': '可以寫感情中的安全感與控制欲（如：查勤報備、愛吃醋、冷戰不溝通），或是表達愛意的方式（如：超級黏人、木頭不浪漫、總記得你的小細節等），請在下方具體描述一個行為或情境。',
+            '嗜好迷信': '可以寫對命理信仰的依賴程度（如：凡事都要算塔羅、看星座運勢或風水），或是個人的特殊休閒與收藏愛好（如：沉迷動漫公仔、追星、熱愛戶外極限運動等），請在下方具體描述一個行為或情境。'
+        };
+
+        // 顯示系統提示訊息
         window.showToast = function(msg, isError = false) {
             const toast = document.getElementById('toast');
             const toastMsg = document.getElementById('toast-msg');
@@ -487,106 +521,77 @@
             setTimeout(() => toast.classList.add('hidden'), 3000);
         };
 
+        // 顯示連線錯誤診斷
         function showLoadingError(detailMsg) {
             document.getElementById('loading-spinner').classList.add('hidden');
             document.getElementById('loading-title').textContent = '無法連線至資料庫';
-            document.getElementById('loading-error-box').classList.remove('hidden');
+            const errBox = document.getElementById('loading-error-box');
             document.getElementById('loading-error-detail').textContent = detailMsg;
+            errBox.classList.remove('hidden');
         }
 
-        // 啟動應用程式
+        // 初始化 Firebase 與身分驗證
         async function initApp() {
-            // 超過 8 秒沒連上就顯示診斷提示
-            const timeoutTimer = setTimeout(() => {
-                showLoadingError("連線時間過長，請確認您的網路狀態，或檢查 Firebase 後台設定是否已啟用。");
-            }, 8000);
-
             try {
                 app = initializeApp(firebaseConfig);
                 auth = getAuth(app);
                 db = getFirestore(app);
 
-                // 驗證登入
                 if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
+                    const userCred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = userCred.user;
                 } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
+                    const userCred = await signInAnonymously(auth);
+                    currentUser = userCred.user;
                 }
 
-                // 檢查網址參數判斷為老師端或學生端
                 const urlParams = new URLSearchParams(window.location.search);
-                const roleParam = urlParams.get('role');
-                const roomParam = urlParams.get('room');
+                const role = urlParams.get('role');
+                const codeParam = urlParams.get('room');
 
-                if (roleParam === 'student') {
-                    document.getElementById('student-view').classList.remove('hidden');
-                    if (roomParam) {
-                        roomCode = roomParam.toUpperCase();
-                        setupStudentRoom(roomCode);
-                    } else {
-                        document.getElementById('student-join-box').classList.remove('hidden');
-                        document.getElementById('student-main-box').classList.add('hidden');
-                    }
+                if (role === 'student') {
+                    setupStudentMode(codeParam);
                 } else {
-                    roomCode = roomParam ? roomParam.toUpperCase() : Math.floor(1000 + Math.random() * 9000).toString();
-                    document.getElementById('teacher-view').classList.remove('hidden');
-                    await setupTeacherRoom(roomCode);
+                    await setupTeacherMode();
                 }
 
-                clearTimeout(timeoutTimer);
                 document.getElementById('loading-screen').classList.add('hidden');
             } catch (err) {
-                clearTimeout(timeoutTimer);
-                console.error("初始化失敗:", err);
-                let friendlyMsg = err.message || "未知錯誤";
-                if (err.code === 'auth/operation-not-allowed' || err.code === 'auth/admin-restricted-operation') {
-                    friendlyMsg = "錯誤代碼：匿名登入未開啟！請到 Firebase 控制台的 Authentication > Sign-in method 中啟用「匿名 (Anonymous)」。";
-                } else if (err.code === 'permission-denied') {
-                    friendlyMsg = "錯誤代碼：資料庫權限不足！請確認 Firestore Database 是以「測試模式」建立。";
-                }
-                showLoadingError(friendlyMsg);
+                console.error("初始化錯誤:", err);
+                showLoadingError(`錯誤代碼：${err.code || 'unknown'} (${err.message})`);
             }
         }
 
         // ==================== 老師端邏輯 ====================
-        async function setupTeacherRoom(code) {
-            document.getElementById('room-code-display').textContent = code;
-            document.getElementById('modal-room-code').textContent = code;
+        async function setupTeacherMode() {
+            document.getElementById('teacher-view').classList.remove('hidden');
+            
+            // 從 sessionStorage 讀取或產生 4 位數房間代碼
+            let savedRoom = sessionStorage.getItem('teacher_room_code');
+            if (!savedRoom) {
+                savedRoom = Math.floor(1000 + Math.random() * 9000).toString();
+                sessionStorage.setItem('teacher_room_code', savedRoom);
+            }
+            roomCode = savedRoom;
 
-            const baseUrl = window.location.href.split('?')[0];
-            const studentUrl = `${baseUrl}?role=student&room=${code}`;
-            window.studentJoinUrl = studentUrl;
+            document.getElementById('room-code-display').textContent = roomCode;
+            document.getElementById('modal-room-code').textContent = roomCode;
 
-            const qrContainer = document.getElementById('qrcode-container');
-            qrContainer.innerHTML = '';
-            new QRCode(qrContainer, {
-                text: studentUrl,
-                width: 220,
-                height: 220,
-                colorDark: "#1e293b",
-                colorLight: "#ffffff",
-                correctLevel: QRCode.CorrectLevel.M
-            });
-
-            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${code}_state`, 'current');
-            await setDoc(roomRef, {
-                roundId: null,
-                promptText: '',
-                category: '',
+            // 初始化房間狀態文件 (補齊為標準 6 層偶數路徑)
+            const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', `room_${roomCode}_state`);
+            await setDoc(roomDocRef, {
+                roomCode: roomCode,
+                currentCardId: null,
+                currentCardText: null,
+                currentCardCategory: null,
                 updatedAt: Date.now()
             }, { merge: true });
 
-            onSnapshot(roomRef, (snap) => {
-                if (snap.exists()) {
-                    const data = snap.data();
-                    currentRoundId = data.roundId;
-                    updateTeacherStageUI(data);
-                }
-            }, (err) => console.error("監聽房間狀態錯誤:", err));
+            // 產生 QR Code
+            generateRoomQRCode();
 
-            const cardsCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${code}_cards`);
+            // 監聽籤筒卡片清單
+            const cardsCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_cards`);
             onSnapshot(cardsCol, (snapshot) => {
                 allCards = [];
                 snapshot.forEach(docSnap => {
@@ -594,26 +599,73 @@
                 });
                 allCards.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
                 renderCardsPool();
-            }, (err) => console.error("監聽籤筒錯誤:", err));
+            }, (err) => {
+                console.error("讀取籤筒失敗:", err);
+                showToast("讀取資料庫權限不足，請檢查 Firestore 規則", true);
+            });
 
-            const votesCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${code}_votes`);
+            // 監聽房間目前抽出的題目狀態
+            onSnapshot(roomDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    currentRoundId = data.currentCardId;
+                    updateTeacherStage(data);
+                    updateSimulatorPrompt(data);
+                }
+            });
+
+            // 監聽所有評分紀錄
+            const votesCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_votes`);
             onSnapshot(votesCol, (snapshot) => {
-                const allVotes = [];
+                currentVotes = [];
                 snapshot.forEach(docSnap => {
-                    allVotes.push(docSnap.data());
+                    currentVotes.push(docSnap.data());
                 });
-                currentVotes = allVotes.filter(v => v.roundId === currentRoundId && currentRoundId !== null);
                 calculateAndRenderScores();
-            }, (err) => console.error("監聽評分錯誤:", err));
+            });
         }
 
+        function generateRoomQRCode() {
+            const container = document.getElementById('qrcode-container');
+            container.innerHTML = '';
+            const baseUrl = window.location.href.split('?')[0];
+            const studentUrl = `${baseUrl}?role=student&room=${roomCode}`;
+            new QRCode(container, {
+                text: studentUrl,
+                width: 200,
+                height: 200,
+                colorDark: "#1e293b",
+                colorLight: "#ffffff",
+                correctLevel: QRCode.CorrectLevel.M
+            });
+        }
+
+        window.toggleQRModal = function(show) {
+            const modal = document.getElementById('qr-modal');
+            if (show) modal.classList.remove('hidden');
+            else modal.classList.add('hidden');
+        };
+
+        window.copyJoinLink = function() {
+            const baseUrl = window.location.href.split('?')[0];
+            const studentUrl = `${baseUrl}?role=student&room=${roomCode}`;
+            const tempInput = document.createElement('input');
+            tempInput.value = studentUrl;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast("已複製學生連線網址！");
+        };
+
+        // 渲染神秘籤筒卡片（不顯示內容）
         function renderCardsPool() {
             const container = document.getElementById('cards-pool-container');
-            const unDrawnCards = allCards.filter(c => !c.drawn);
-            document.getElementById('pool-count').textContent = `${unDrawnCards.length} 張待抽 (共 ${allCards.length} 張)`;
+            const undrawnCards = allCards.filter(c => !c.drawn);
+            document.getElementById('pool-count').textContent = `${undrawnCards.length} 張待抽`;
 
             if (allCards.length === 0) {
-                container.innerHTML = `<div class="col-span-full text-center py-6 text-slate-400 text-sm">尚無學生投稿，請讓學生掃描 QR Code 輸入特質！</div>`;
+                container.innerHTML = `<div class="col-span-full text-center py-6 text-slate-400 text-sm">目前籤筒是空的，請學生掃描 QR Code 投稿，或點擊上方「+ 加入範例籤」</div>`;
                 return;
             }
 
@@ -621,116 +673,111 @@
                 const isDrawn = card.drawn;
                 return `
                     <button onclick="drawSpecificCard('${card.id}')" 
-                        class="relative p-3 rounded-2xl border-2 text-center transition transform hover:-translate-y-1 flex flex-col items-center justify-center gap-1
-                        ${isDrawn ? 'bg-slate-100 border-slate-200 opacity-50' : 'bg-gradient-to-br from-rose-50 to-pink-100 border-rose-300 shadow-sm hover:shadow-md'}">
+                        class="p-3 rounded-2xl border-2 text-center transition transform hover:scale-105 flex flex-col items-center justify-center gap-1
+                        ${isDrawn ? 'bg-slate-100 border-slate-200 opacity-50' : 'bg-gradient-to-br from-rose-50 to-amber-50 border-rose-200 hover:border-rose-400 shadow-sm'}">
                         <span class="text-xs font-black ${isDrawn ? 'text-slate-400' : 'text-rose-500'}">#${index + 1}</span>
-                        <i class="fa-solid ${isDrawn ? 'fa-envelope-open text-slate-400' : 'fa-envelope text-rose-500 text-xl'}"></i>
-                        <span class="text-[11px] font-bold px-1.5 py-0.5 rounded bg-white/80 text-slate-600 truncate max-w-full">
-                            ${card.category || '特質'}
+                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${isDrawn ? 'bg-slate-200 text-slate-500' : 'bg-white text-slate-700'}">
+                            ${escapeHTML(card.category || '一般')}
                         </span>
-                        ${isDrawn ? '<span class="text-[10px] text-slate-400">已抽過</span>' : ''}
+                        <span class="text-[10px] ${isDrawn ? 'text-slate-400' : 'text-rose-400 font-medium'}">
+                            ${isDrawn ? '已抽過' : '點擊揭曉'}
+                        </span>
                     </button>
                 `;
             }).join('');
         }
 
+        // 隨機抽一張未抽過的籤
         window.drawRandomCard = async function() {
-            const unDrawn = allCards.filter(c => !c.drawn);
-            if (unDrawn.length === 0) {
-                showToast("目前沒有未抽過的籤囉！請學生繼續投稿或重置籤筒。", true);
+            const undrawn = allCards.filter(c => !c.drawn);
+            if (undrawn.length === 0) {
+                showToast("籤筒裡已經沒有未抽過的籤囉！", true);
                 return;
             }
-            const randomCard = unDrawn[Math.floor(Math.random() * unDrawn.length)];
+            const randomCard = undrawn[Math.floor(Math.random() * undrawn.length)];
             await drawSpecificCard(randomCard.id);
         };
 
+        // 指定抽某張籤
         window.drawSpecificCard = async function(cardId) {
-            const targetCard = allCards.find(c => c.id === cardId);
-            if (!targetCard) return;
+            const target = allCards.find(c => c.id === cardId);
+            if (!target) return;
 
-            try {
-                const cardRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_cards`, cardId);
-                await updateDoc(cardRef, { drawn: true });
+            const cardRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_cards`, cardId);
+            await updateDoc(cardRef, { drawn: true });
 
-                const newRoundId = `round_${Date.now()}`;
-                const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_state`, 'current');
-                await setDoc(roomRef, {
-                    roundId: newRoundId,
-                    promptText: targetCard.text,
-                    category: targetCard.category,
-                    updatedAt: Date.now()
-                });
-            } catch (e) {
-                console.error("抽籤失敗:", e);
-                showToast("抽籤發生錯誤", true);
-            }
+            const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', `room_${roomCode}_state`);
+            await setDoc(roomDocRef, {
+                currentCardId: target.id,
+                currentCardText: target.text,
+                currentCardCategory: target.category,
+                updatedAt: Date.now()
+            }, { merge: true });
         };
 
         window.resetCurrentRound = async function() {
-            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_state`, 'current');
-            await setDoc(roomRef, {
-                roundId: null,
-                promptText: '',
-                category: '',
+            const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', `room_${roomCode}_state`);
+            await setDoc(roomDocRef, {
+                currentCardId: null,
+                currentCardText: null,
+                currentCardCategory: null,
                 updatedAt: Date.now()
-            });
+            }, { merge: true });
         };
 
-        function updateTeacherStageUI(data) {
+        window.clearAllCards = async function() {
+            const cardsCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_cards`);
+            // 透過更新或建立新房間代碼來快速重置
+            const newRoom = Math.floor(1000 + Math.random() * 9000).toString();
+            sessionStorage.setItem('teacher_room_code', newRoom);
+            showToast("正在產生全新課堂籤筒...");
+            setTimeout(() => window.location.reload(), 600);
+        };
+
+        function updateTeacherStage(data) {
             const contentEl = document.getElementById('drawn-card-content');
-            const catBadge = document.getElementById('current-category-badge');
-            const simPromptEl = document.getElementById('sim-current-prompt');
-            const simControls = document.getElementById('sim-voting-controls');
-            const simVoteBtn = document.getElementById('sim-submit-vote-btn');
+            const badgeEl = document.getElementById('current-category-badge');
 
-            if (data && data.roundId && data.promptText) {
-                contentEl.innerHTML = `<div class="pop-in text-rose-600">「${escapeHTML(data.promptText)}」</div>`;
-                catBadge.textContent = data.category || '特質';
-                catBadge.classList.remove('hidden');
-
-                if (simPromptEl) {
-                    simPromptEl.textContent = `「${data.promptText}」`;
-                    simControls.classList.remove('opacity-50', 'pointer-events-none');
-                    simVoteBtn.disabled = false;
-                    simVoteBtn.className = 'w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl text-sm shadow transition';
-                    switchSimTab('vote');
-                }
+            if (data.currentCardId && data.currentCardText) {
+                badgeEl.textContent = data.currentCardCategory || '特質';
+                badgeEl.classList.remove('hidden');
+                contentEl.innerHTML = `<div class="pop-in text-rose-600">${escapeHTML(data.currentCardText)}</div>`;
             } else {
+                badgeEl.classList.add('hidden');
                 contentEl.innerHTML = `<span class="text-slate-300 font-bold text-2xl md:text-3xl">請點擊下方「隨機抽籤」或點選籤卡</span>`;
-                catBadge.classList.add('hidden');
-
-                if (simPromptEl) {
-                    simPromptEl.textContent = '請先在左側抽出一張籤';
-                    simControls.classList.add('opacity-50', 'pointer-events-none');
-                    simVoteBtn.disabled = true;
-                    simVoteBtn.className = 'w-full bg-slate-300 text-white font-bold py-3 rounded-xl text-sm transition';
-                }
             }
             calculateAndRenderScores();
         }
 
         function calculateAndRenderScores() {
-            const count = currentVotes.length;
-            document.getElementById('voter-count-badge').textContent = `${count} 人已評分`;
-
             const avgEl = document.getElementById('average-score-display');
-            const diffEl = document.getElementById('score-diff-badge');
+            const badgeEl = document.getElementById('score-diff-badge');
+            const countEl = document.getElementById('voter-count-badge');
 
-            if (!currentRoundId || count === 0) {
+            if (!currentRoundId) {
                 avgEl.textContent = '--';
-                diffEl.textContent = currentRoundId ? '等待學生手機給分中...' : '等待抽題中';
-                diffEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-600';
-                ['high', 'mid', 'low', 'out'].forEach(k => {
-                    document.getElementById(`stat-${k}`).textContent = '0 人';
-                    document.getElementById(`bar-${k}`).style.width = '0%';
-                });
+                countEl.textContent = '0 人已評分';
+                badgeEl.textContent = '等待抽題與評分中';
+                badgeEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-600';
+                updateDistributionBars(0, 0, 0, 0, 0);
+                return;
+            }
+
+            const roundVotes = currentVotes.filter(v => v.cardId === currentRoundId);
+            const total = roundVotes.length;
+            countEl.textContent = `${total} 人已評分`;
+
+            if (total === 0) {
+                avgEl.textContent = '--';
+                badgeEl.textContent = '請學生用手機拉動滑桿評分';
+                badgeEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
+                updateDistributionBars(0, 0, 0, 0, 0);
                 return;
             }
 
             let sum = 0;
             let high = 0, mid = 0, low = 0, out = 0;
-
-            currentVotes.forEach(v => {
+            roundVotes.forEach(v => {
                 const s = Number(v.score);
                 sum += s;
                 if (s > 10) high++;
@@ -739,37 +786,47 @@
                 else out++;
             });
 
-            const avg = (sum / count).toFixed(1);
+            const avg = (sum / total).toFixed(1);
             avgEl.textContent = avg;
 
             const diff = (avg - 10).toFixed(1);
-            if (diff > 0) {
-                diffEl.textContent = `🔥 反而加了 +${diff} 分！`;
-                diffEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
-            } else if (diff == 0) {
-                diffEl.textContent = `✨ 依然維持 10 分滿分！`;
-                diffEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700';
+            if (avg > 10) {
+                badgeEl.textContent = `反向加分！平均 +${diff} 分`;
+                badgeEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
+            } else if (avg >= 7) {
+                badgeEl.textContent = `微幅扣分 (${diff} 分)，多數人可接受`;
+                badgeEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700';
+            } else if (avg >= 4) {
+                badgeEl.textContent = `扣分有感 (${diff} 分)，進入觀察區`;
+                badgeEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
             } else {
-                diffEl.textContent = `💔 從滿分扣了 ${Math.abs(diff)} 分`;
-                diffEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
+                badgeEl.textContent = `直接出局！大幅扣分 (${diff} 分)`;
+                badgeEl.className = 'mt-3 inline-block text-sm font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
             }
 
-            const updateBar = (key, val) => {
-                document.getElementById(`stat-${key}`).textContent = `${val} 人`;
-                document.getElementById(`bar-${key}`).style.width = `${Math.round((val / count) * 100)}%`;
-            };
-            updateBar('high', high);
-            updateBar('mid', mid);
-            updateBar('low', low);
-            updateBar('out', out);
+            updateDistributionBars(total, high, mid, low, out);
+        }
+
+        function updateDistributionBars(total, high, mid, low, out) {
+            const pct = (n) => total === 0 ? 0 : Math.round((n / total) * 100);
+            document.getElementById('stat-high').textContent = `${high} 人`;
+            document.getElementById('bar-high').style.width = `${pct(high)}%`;
+            document.getElementById('stat-mid').textContent = `${mid} 人`;
+            document.getElementById('bar-mid').style.width = `${pct(mid)}%`;
+            document.getElementById('stat-low').textContent = `${low} 人`;
+            document.getElementById('bar-low').style.width = `${pct(low)}%`;
+            document.getElementById('stat-out').textContent = `${out} 人`;
+            document.getElementById('bar-out').style.width = `${pct(out)}%`;
         }
 
         window.addDemoCards = async function() {
             const demos = [
-                { category: '生活習慣', text: '洗澡洗很快，但從來不刷馬桶也不清排水孔頭髮' },
-                { category: '經濟觀念', text: '對你很大方，但對服務生和店員態度非常沒禮貌' },
-                { category: '人際關係', text: '手機密碼隨便你看，但每天都要跟前任講晚安' },
-                { category: '外貌條件', text: '長得像你的理想型偶像，但一年四季只穿同一件荷葉邊T恤' }
+                { category: '金錢觀念', text: '對你很大方，但對服務生和店員態度非常沒禮貌' },
+                { category: '衛生習慣', text: '出門永遠光鮮亮麗，但回家不洗澡就直接躺上床睡覺' },
+                { category: '生活習慣', text: '每次約會必定遲到半小時，但都會順路買你最愛吃的點心' },
+                { category: '人際關係', text: '手機密碼隨便你看，但每天都要跟前任互道晚安' },
+                { category: '愛情觀', text: '不管再忙，每天睡前一定會認真聽你分享今天發生的大小事' },
+                { category: '嗜好迷信', text: '做任何決定都要先看星座跟算塔羅牌，連今天穿什麼顏色都要問老師' }
             ];
             const cardsCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_cards`);
             for (const item of demos) {
@@ -780,36 +837,12 @@
                     createdAt: Date.now() + Math.random()
                 });
             }
-            showToast("已加入 4 張課堂範例籤！");
-        };
-
-        window.clearAllCards = async function() {
-            for (const c of allCards) {
-                const cardRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_cards`, c.id);
-                await updateDoc(cardRef, { drawn: false });
-            }
-            showToast("已將所有籤卡恢復為未抽狀態！");
-        };
-
-        window.toggleQRModal = function(show) {
-            const modal = document.getElementById('qr-modal');
-            if (show) modal.classList.remove('hidden');
-            else modal.classList.add('hidden');
-        };
-
-        window.copyJoinLink = function() {
-            const tempInput = document.createElement('input');
-            tempInput.value = window.studentJoinUrl;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast("已複製學生連線網址！");
+            showToast("已加入 6 大類別課堂範例籤！");
         };
 
         // ==================== 同畫面學生手機模擬器邏輯 ====================
         let simCurrentUid = 'sim_student_1';
-        let simSelectedCategory = '生活習慣';
+        let simSelectedCategory = '金錢觀念';
 
         window.toggleSimulatorDrawer = function() {
             const drawer = document.getElementById('simulator-drawer');
@@ -825,7 +858,7 @@
                     btn.className = 'sim-uid-btn px-2.5 py-1 rounded-md bg-slate-700 text-slate-300 hover:bg-slate-600';
                 }
             });
-            showToast(`已切換為模擬身分：${uid === 'sim_student_1' ? '學生 A' : uid === 'sim_student_2' ? '學生 B' : '學生 C'}`);
+            showToast(`已切換模擬身分`);
         };
 
         window.switchSimTab = function(tab) {
@@ -851,110 +884,105 @@
             simSelectedCategory = cat;
             document.querySelectorAll('.sim-cat-btn').forEach(btn => {
                 if (btn.textContent.includes(cat)) {
-                    btn.className = 'sim-cat-btn border-2 border-rose-500 bg-rose-50 text-rose-700 py-1.5 rounded-lg text-xs font-bold';
+                    btn.className = 'sim-cat-btn border-2 border-rose-500 bg-rose-50 text-rose-700 py-1.5 rounded-lg text-[11px] font-bold';
                 } else {
-                    btn.className = 'sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-xs font-bold';
+                    btn.className = 'sim-cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-1.5 rounded-lg text-[11px] font-bold';
                 }
             });
+            document.getElementById('sim-example-title').textContent = `💡【${cat}】思考方向提示：`;
+            document.getElementById('sim-example-desc').textContent = CATEGORY_GUIDES[cat] || '';
         };
 
         window.submitSimTraitCard = async function() {
-            const inputEl = document.getElementById('sim-trait-input');
-            const text = inputEl.value.trim();
+            const input = document.getElementById('sim-trait-input');
+            const text = input.value.trim();
             if (!text) {
-                showToast("請輸入特質內容再送出！", true);
+                showToast("請輸入特質內容！", true);
                 return;
             }
-            try {
-                const cardsCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_cards`);
-                await addDoc(cardsCol, {
-                    category: simSelectedCategory,
-                    text: text,
-                    drawn: false,
-                    authorId: simCurrentUid,
-                    createdAt: Date.now()
-                });
-                inputEl.value = '';
-                showToast("模擬投稿成功！左側籤筒已新增一張籤");
-            } catch (e) {
-                console.error(e);
-                showToast("傳送失敗", true);
-            }
+            const cardsCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_cards`);
+            await addDoc(cardsCol, {
+                category: simSelectedCategory,
+                text: text,
+                drawn: false,
+                createdAt: Date.now()
+            });
+            input.value = '';
+            showToast("模擬學生已投入一張籤！");
         };
+
+        function updateSimulatorPrompt(data) {
+            const promptEl = document.getElementById('sim-current-prompt');
+            const controls = document.getElementById('sim-voting-controls');
+            const submitBtn = document.getElementById('sim-submit-vote-btn');
+
+            if (data.currentCardId && data.currentCardText) {
+                promptEl.textContent = `他是個滿分男/女，但${data.currentCardText}`;
+                controls.classList.remove('opacity-50', 'pointer-events-none');
+                submitBtn.disabled = false;
+                submitBtn.className = 'w-full bg-rose-500 hover:bg-rose-600 text-white font-bold py-3 rounded-xl text-sm transition shadow';
+                switchSimTab('vote');
+            } else {
+                promptEl.textContent = '請先在左側抽出一張籤';
+                controls.classList.add('opacity-50', 'pointer-events-none');
+                submitBtn.disabled = true;
+                submitBtn.className = 'w-full bg-slate-300 text-white font-bold py-3 rounded-xl text-sm transition';
+            }
+        }
 
         window.submitSimVote = async function() {
             if (!currentRoundId) return;
             const score = Number(document.getElementById('sim-score-slider').value);
-            try {
-                const voteDocId = `${currentRoundId}_${simCurrentUid}`;
-                const voteRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_votes`, voteDocId);
-                await setDoc(voteRef, {
-                    roundId: currentRoundId,
-                    userId: simCurrentUid,
-                    score: score,
-                    updatedAt: Date.now()
-                });
-                const label = simCurrentUid === 'sim_student_1' ? '學生 A' : simCurrentUid === 'sim_student_2' ? '學生 B' : '學生 C';
-                showToast(`${label} 已送出評分：${score} 分！`);
-            } catch (e) {
-                console.error(e);
-                showToast("評分失敗", true);
-            }
+            const voteDocId = `${currentRoundId}_${simCurrentUid}`;
+            const voteRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_votes`, voteDocId);
+            await setDoc(voteRef, {
+                cardId: currentRoundId,
+                uid: simCurrentUid,
+                score: score,
+                updatedAt: Date.now()
+            });
+            showToast(`已送出 ${score} 分！`);
         };
 
-        // ==================== 學生端邏輯 ====================
-        window.joinRoomByCode = function() {
-            const input = document.getElementById('join-code-input').value.trim().toUpperCase();
-            if (input.length !== 4) {
-                showToast("請輸入 4 位數教室代碼", true);
-                return;
-            }
-            roomCode = input;
-            document.getElementById('student-join-box').classList.add('hidden');
-            document.getElementById('student-main-box').classList.remove('hidden');
-            setupStudentRoom(roomCode);
-        };
+        // ==================== 學生端手機正式邏輯 ====================
+        function setupStudentMode(codeParam) {
+            document.getElementById('student-view').classList.remove('hidden');
 
-        function setupStudentRoom(code) {
-            document.getElementById('student-room-display').textContent = code;
-
-            const textarea = document.getElementById('trait-input');
-            textarea.addEventListener('input', () => {
-                document.getElementById('char-count').textContent = textarea.value.length;
+            const traitInput = document.getElementById('trait-input');
+            traitInput.addEventListener('input', () => {
+                document.getElementById('char-count').textContent = traitInput.value.length;
             });
 
-            const roomRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${code}_state`, 'current');
-            onSnapshot(roomRef, (snap) => {
-                if (snap.exists()) {
-                    const data = snap.data();
-                    const prevRound = currentRoundId;
-                    currentRoundId = data.roundId;
+            if (codeParam && codeParam.length === 4) {
+                connectStudentToRoom(codeParam);
+            } else {
+                document.getElementById('student-join-box').classList.remove('hidden');
+            }
+        }
 
-                    const promptEl = document.getElementById('student-current-prompt');
-                    const controlsEl = document.getElementById('voting-controls');
-                    const voteBtn = document.getElementById('submit-vote-btn');
+        window.joinRoomByCode = function() {
+            const code = document.getElementById('join-code-input').value.trim();
+            if (code.length !== 4) {
+                showToast("請輸入 4 位數教室代碼！", true);
+                return;
+            }
+            connectStudentToRoom(code);
+        };
 
-                    if (data.roundId && data.promptText) {
-                        promptEl.textContent = `「${data.promptText}」`;
-                        controlsEl.classList.remove('opacity-50', 'pointer-events-none');
-                        voteBtn.disabled = false;
-                        voteBtn.className = 'w-full bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold py-4 rounded-2xl shadow-lg transition transform active:scale-95';
-                        voteBtn.textContent = '送出我的評分';
+        function connectStudentToRoom(code) {
+            roomCode = code;
+            document.getElementById('student-room-display').textContent = roomCode;
+            document.getElementById('student-join-box').classList.add('hidden');
+            document.getElementById('student-active-box').classList.remove('hidden');
 
-                        if (prevRound !== data.roundId) {
-                            document.getElementById('score-slider').value = 10;
-                            updateSliderUI(10);
-                            switchStudentTab('vote');
-                            showToast("老師抽出新題目囉！快來評分！");
-                        }
-                    } else {
-                        promptEl.textContent = "等待老師抽籤中...";
-                        controlsEl.classList.add('opacity-50', 'pointer-events-none');
-                        voteBtn.disabled = true;
-                        voteBtn.className = 'w-full bg-slate-300 text-white font-bold py-4 rounded-2xl shadow-md transition';
-                    }
+            const roomDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', `room_${roomCode}_state`);
+            onSnapshot(roomDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    currentRoundId = data.currentCardId;
+                    updateStudentVotingUI(data);
                 }
-            }, (err) => console.error("學生監聽題目錯誤:", err));
+            });
         }
 
         window.switchStudentTab = function(tab) {
@@ -966,13 +994,13 @@
             if (tab === 'submit') {
                 subTab.classList.remove('hidden');
                 voteTab.classList.add('hidden');
-                subBtn.className = 'py-2.5 rounded-xl font-bold text-sm transition bg-rose-500 text-white shadow';
-                voteBtn.className = 'py-2.5 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50';
+                subBtn.className = 'py-3 rounded-xl font-bold text-base transition bg-rose-500 text-white shadow';
+                voteBtn.className = 'py-3 rounded-xl font-bold text-base transition text-slate-600 hover:bg-slate-50';
             } else {
                 subTab.classList.add('hidden');
                 voteTab.classList.remove('hidden');
-                voteBtn.className = 'py-2.5 rounded-xl font-bold text-sm transition bg-rose-500 text-white shadow';
-                subBtn.className = 'py-2.5 rounded-xl font-bold text-sm transition text-slate-600 hover:bg-slate-50';
+                voteBtn.className = 'py-3 rounded-xl font-bold text-base transition bg-rose-500 text-white shadow';
+                subBtn.className = 'py-3 rounded-xl font-bold text-base transition text-slate-600 hover:bg-slate-50';
             }
         };
 
@@ -980,24 +1008,27 @@
             selectedCategory = cat;
             document.querySelectorAll('.cat-btn').forEach(btn => {
                 if (btn.textContent.includes(cat)) {
-                    btn.className = 'cat-btn active border-2 border-rose-500 bg-rose-50 text-rose-700 py-2 rounded-xl text-sm font-bold';
+                    btn.className = 'cat-btn active border-2 border-rose-500 bg-rose-50 text-rose-700 py-2.5 px-2 rounded-xl text-base font-bold transition';
                 } else {
-                    btn.className = 'cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2 rounded-xl text-sm font-bold';
+                    btn.className = 'cat-btn border-2 border-slate-100 bg-slate-50 text-slate-600 py-2.5 px-2 rounded-xl text-base font-bold transition';
                 }
             });
+
+            // 同步更新思考方向提示框內容
+            document.getElementById('example-title').textContent = `【${cat}】思考方向提示：`;
+            document.getElementById('example-desc').textContent = CATEGORY_GUIDES[cat] || '';
         };
 
         window.submitTraitCard = async function() {
-            const inputEl = document.getElementById('trait-input');
-            const text = inputEl.value.trim();
+            const input = document.getElementById('trait-input');
+            const text = input.value.trim();
             if (!text) {
-                showToast("請先輸入行為或特質內容喔！", true);
+                showToast("請先寫下特質內容喔！", true);
                 return;
             }
 
             const btn = document.getElementById('submit-trait-btn');
             btn.disabled = true;
-            btn.textContent = '傳送中...';
 
             try {
                 const cardsCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_cards`);
@@ -1005,81 +1036,107 @@
                     category: selectedCategory,
                     text: text,
                     drawn: false,
-                    authorId: currentUser.uid,
                     createdAt: Date.now()
                 });
 
-                document.getElementById('submitted-history').classList.remove('hidden');
+                const historyBox = document.getElementById('submitted-history');
+                const listEl = document.getElementById('my-cards-list');
+                historyBox.classList.remove('hidden');
                 const li = document.createElement('li');
                 li.textContent = `• [${selectedCategory}] ${text}`;
-                document.getElementById('my-cards-list').appendChild(li);
+                listEl.appendChild(li);
 
-                inputEl.value = '';
+                input.value = '';
                 document.getElementById('char-count').textContent = '0';
                 showToast("已成功投入老師的籤筒！");
-            } catch (e) {
-                console.error("投稿失敗:", e);
-                showToast("傳送失敗，請再試一次", true);
+            } catch (err) {
+                console.error(err);
+                showToast("送出失敗，請檢查網路連線", true);
             } finally {
                 btn.disabled = false;
-                btn.innerHTML = '<i class="fa-solid fa-paper-plane mr-1"></i> 繼續投入下一張籤';
             }
         };
+
+        function updateStudentVotingUI(data) {
+            const promptEl = document.getElementById('student-current-prompt');
+            const controls = document.getElementById('voting-controls');
+            const submitBtn = document.getElementById('submit-vote-btn');
+
+            if (data.currentCardId && data.currentCardText) {
+                promptEl.textContent = data.currentCardText;
+                controls.classList.remove('opacity-50', 'pointer-events-none');
+                submitBtn.disabled = false;
+                submitBtn.className = 'w-full bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white text-lg font-bold py-4 rounded-2xl shadow-lg transition transform active:scale-95';
+                submitBtn.textContent = '送出我的評分';
+                // 自動切換到評分頁面方便學生即時作答
+                switchStudentTab('vote');
+            } else {
+                promptEl.textContent = '等待老師抽籤中...';
+                controls.classList.add('opacity-50', 'pointer-events-none');
+                submitBtn.disabled = true;
+                submitBtn.className = 'w-full bg-slate-300 text-white text-lg font-bold py-4 rounded-2xl shadow-md transition';
+            }
+        }
 
         window.updateSliderUI = function(val) {
             const num = Number(val);
             document.getElementById('student-score-val').textContent = num;
             const descEl = document.getElementById('student-score-desc');
-            
             if (num > 10) {
-                descEl.textContent = '😍 反而超級加分！';
-                descEl.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-700';
+                descEl.textContent = '反向大加分！更愛了';
+                descEl.className = 'inline-block text-sm font-bold px-3.5 py-1.5 rounded-full bg-emerald-100 text-emerald-700';
             } else if (num === 10) {
-                descEl.textContent = '✨ 完美無瑕，完全不扣分';
-                descEl.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-blue-100 text-blue-700';
-            } else if (num >= 7) {
-                descEl.textContent = '🙂 小缺點，還可以接受';
-                descEl.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-sky-100 text-sky-700';
-            } else if (num >= 4) {
-                descEl.textContent = '😬 有點扣分，需要磨合';
-                descEl.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-700';
+                descEl.textContent = '維持 10 分滿分！完全不影響';
+                descEl.className = 'inline-block text-sm font-bold px-3.5 py-1.5 rounded-full bg-blue-100 text-blue-700';
+            } else if (num >= 6) {
+                descEl.textContent = '小扣分，但還可以接受';
+                descEl.className = 'inline-block text-sm font-bold px-3.5 py-1.5 rounded-full bg-amber-100 text-amber-700';
+            } else if (num >= 3) {
+                descEl.textContent = '扣很多分，有點猶豫';
+                descEl.className = 'inline-block text-sm font-bold px-3.5 py-1.5 rounded-full bg-orange-100 text-orange-700';
             } else {
-                descEl.textContent = '🙅‍♂️ 踩到底線，直接出局！';
-                descEl.className = 'inline-block text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700';
+                descEl.textContent = '直接出局！無法接受';
+                descEl.className = 'inline-block text-sm font-bold px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700';
             }
         };
 
         window.submitStudentVote = async function() {
-            if (!currentRoundId) return;
+            if (!currentRoundId || !currentUser) return;
             const score = Number(document.getElementById('score-slider').value);
-            const voteBtn = document.getElementById('submit-vote-btn');
-            
+            const btn = document.getElementById('submit-vote-btn');
+            btn.disabled = true;
+
             try {
                 const voteDocId = `${currentRoundId}_${currentUser.uid}`;
                 const voteRef = doc(db, 'artifacts', appId, 'public', 'data', `room_${roomCode}_votes`, voteDocId);
                 await setDoc(voteRef, {
-                    roundId: currentRoundId,
-                    userId: currentUser.uid,
+                    cardId: currentRoundId,
+                    uid: currentUser.uid,
                     score: score,
                     updatedAt: Date.now()
                 });
-
-                voteBtn.textContent = `已送出 (${score} 分) - 可隨時修改`;
-                voteBtn.className = 'w-full bg-emerald-600 text-white font-bold py-4 rounded-2xl shadow-md transition';
-                showToast(`已送出你的評分：${score} 分！`);
-            } catch (e) {
-                console.error("評分失敗:", e);
-                showToast("評分送出失敗", true);
+                btn.textContent = `已送出 (${score} 分) - 可重新調整送出`;
+                showToast(`已成功送出 ${score} 分！`);
+            } catch (err) {
+                console.error(err);
+                showToast("評分送出失敗，請重試", true);
+            } finally {
+                btn.disabled = false;
             }
         };
 
         function escapeHTML(str) {
+            if (!str) return '';
             return str.replace(/[&<>'"]/g, tag => ({
-                '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;'
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                "'": '&#39;',
+                '"': '&quot;'
             }[tag]));
         }
 
-        // 啟動
+        // 啟動應用程式
         initApp();
     </script>
 </body>
